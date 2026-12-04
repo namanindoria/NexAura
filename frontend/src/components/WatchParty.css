@@ -1,0 +1,400 @@
+/* Watch Party - Discord/Netflix style - theme-aware (light + dark) */
+
+/* Light mode */
+.watchparty {
+  --wp-surface: #f3f4f6;
+  --wp-border: rgba(0, 0, 0, 0.1);
+  --wp-text: #1f2937;
+  --wp-muted: #6b7280;
+  --wp-hover: rgba(0, 0, 0, 0.06);
+  --wp-panel: #f8f9fa;
+}
+
+/* Dark mode */
+.dark .watchparty,
+[data-theme="dark"] .watchparty,
+[data-theme="coffee"] .watchparty,
+[data-theme="nexaura"] .watchparty {
+  --wp-surface: rgba(255, 255, 255, 0.05);
+  --wp-border: rgba(255, 255, 255, 0.08);
+  --wp-text: rgba(255, 255, 255, 0.95);
+  --wp-muted: rgba(255, 255, 255, 0.5);
+  --wp-hover: rgba(255, 255, 255, 0.1);
+  --wp-panel: rgba(0, 0, 0, 0.4);
+}
+
+/* ===== TOP CONTROLS ===== */
+.watchparty {
+  width: 100%;
+}
+
+.watchparty-header {
+  padding: 0.5rem 1.25rem;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--wp-border);
+  width: 100%;
+}
+
+.dark .watchparty-header,
+[data-theme="dark"] .watchparty-header,
+[data-theme="coffee"] .watchparty-header,
+[data-theme="nexaura"] .watchparty-header {
+  background: rgba(0, 0, 0, 0.95);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--wp-text);
+}
+
+.header-logo svg {
+  color: #7D3DCF;
+}
+
+.dark .header-logo svg,
+[data-theme="dark"] .header-logo svg,
+[data-theme="coffee"] .header-logo svg,
+[data-theme="nexaura"] .header-logo svg {
+  color: #b29bff;
+}
+
+.room-id-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  background: var(--wp-surface);
+  border: 1px solid var(--wp-border);
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.room-id-label {
+  color: var(--wp-muted);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.room-id-code {
+  font-family: ui-monospace, monospace;
+  font-weight: 600;
+  color: var(--wp-text);
+}
+
+.room-id-copy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  border-radius: 6px;
+  color: var(--wp-muted);
+  transition: all 0.2s;
+}
+
+.room-id-copy:hover {
+  background: var(--wp-hover);
+  color: var(--wp-text);
+}
+
+.host-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  background: var(--wp-surface);
+  border: 1px solid var(--wp-border);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--wp-muted);
+}
+
+.host-badge.is-host {
+  background: rgba(125, 61, 207, 0.2);
+  border-color: rgba(125, 61, 207, 0.4);
+  color: #7D3DCF;
+}
+
+.dark .host-badge.is-host,
+[data-theme="dark"] .host-badge.is-host,
+[data-theme="coffee"] .host-badge.is-host,
+[data-theme="nexaura"] .host-badge.is-host {
+  background: rgba(178, 155, 255, 0.2);
+  border-color: rgba(178, 155, 255, 0.4);
+  color: #b29bff;
+}
+
+.host-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.host-badge.is-host .host-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.leave-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 0.875rem;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #dc2626;
+  transition: all 0.2s;
+}
+
+.dark .leave-btn,
+[data-theme="dark"] .leave-btn,
+[data-theme="coffee"] .leave-btn,
+[data-theme="nexaura"] .leave-btn {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #f87171;
+}
+
+.leave-btn:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+.dark .leave-btn:hover,
+[data-theme="dark"] .leave-btn:hover,
+[data-theme="coffee"] .leave-btn:hover,
+[data-theme="nexaura"] .leave-btn:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.6);
+}
+
+/* ===== MAIN LAYOUT: YouTube Live style ===== */
+/* Desktop: video left | fixed chat right */
+.watchparty-main {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  width: 100%;
+}
+
+.video-section {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 1rem;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.video-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--wp-border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.06);
+  position: relative;
+}
+
+.dark .video-container,
+[data-theme="dark"] .video-container,
+[data-theme="coffee"] .video-container,
+[data-theme="nexaura"] .video-container {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* Right panel: fixed width, chat only scrolls inside */
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  width: 380px;
+  min-width: 320px;
+  max-width: 420px;
+  flex-shrink: 0;
+  min-height: 0;
+  border-left: 1px solid var(--wp-border);
+  background: var(--wp-panel);
+  overflow: hidden;
+}
+
+.chat-section {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--wp-panel);
+}
+
+/* ===== RESPONSIVE: Mobile - video top, chat below ===== */
+@media (max-width: 1024px) {
+  .watchparty-main {
+    flex-direction: column;
+  }
+
+  .video-section {
+    flex: 0 0 auto;
+    padding: 0.75rem;
+  }
+
+  .video-container {
+    aspect-ratio: 16/9;
+    max-height: 50vh;
+  }
+
+  .right-panel {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    flex: 1;
+    min-height: 0;
+    border-left: none;
+    border-top: 1px solid var(--wp-border);
+  }
+}
+
+@media (max-width: 768px) {
+  /* Mobile: video top, chat below, input fixed at screen bottom */
+  .watchparty-main {
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .video-section {
+    flex: 0 0 auto;
+    padding: 0.5rem 0.25rem;
+    overflow: hidden;
+  }
+
+  .video-container {
+    aspect-ratio: 16/9;
+    width: 100%;
+    max-height: 45vh;
+    min-height: 0;
+  }
+
+  .right-panel {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    border-left: none;
+    border-top: 1px solid var(--wp-border);
+  }
+}
+
+@media (max-width: 640px) {
+  /* Compact header on mobile */
+  .watchparty-header {
+    padding: 0.35rem 0.5rem;
+  }
+
+  .header-controls {
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+  }
+
+  .header-left {
+    flex: 1;
+    min-width: 0;
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+    overflow: hidden;
+  }
+
+  .header-logo {
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+
+  .header-logo svg {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+
+  .room-id-pill {
+    padding: 0.25rem 0.4rem;
+    font-size: 0.65rem;
+    min-width: 0;
+  }
+
+  .room-id-label {
+    display: none;
+  }
+
+  .room-id-code {
+    font-size: 0.65rem;
+    max-width: 4.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .host-badge {
+    padding: 0.25rem 0.4rem;
+    font-size: 0.65rem;
+    flex-shrink: 0;
+  }
+
+  .leave-btn {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .leave-btn svg {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+
+  .video-section {
+    padding: 0.25rem 0;
+    overflow: hidden;
+  }
+
+  .video-container {
+    border-radius: 12px;
+  }
+
+  .watchparty-header {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}
