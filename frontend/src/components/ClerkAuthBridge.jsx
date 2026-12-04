@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useAuth, useUser } from "@clerk/clerk-react";
+import { useAuth, useUser } from "@clerk/react";
 import { setClerkTokenGetter } from "../lib/tokenBridge.js";
 import { useAuthStore } from "../store/useAuthStore.js";
 import { toSyncProfile } from "../utils/clerkProfile.js";

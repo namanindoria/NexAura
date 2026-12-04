@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useSignIn } from "@clerk/clerk-react";
-import { isClerkAPIResponseError } from "@clerk/clerk-react/errors";
+import { useSignIn } from "@clerk/react/legacy";
+import { isClerkAPIResponseError } from "@clerk/react/errors";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, Loader2 } from "lucide-react";
 

@@ -1,5 +1,5 @@
 import { LogOut } from "lucide-react";
-import { useClerk } from "@clerk/clerk-react";
+import { useClerk } from "@clerk/react";
 import { useThemeStore } from "../store/useThemeStore";
 import { useAuthStore } from "../store/useAuthStore";
 import { usePinnedStore } from "../store/usePinnedStore";

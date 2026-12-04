@@ -1,4 +1,4 @@
-import { SignIn } from "@clerk/clerk-react";
+import { SignIn } from "@clerk/react";
 import { clerkAppearance, clerkSignInOptions } from "../../lib/clerkAppearance";
 import EmailPasswordSignInForm from "./EmailPasswordSignInForm";
 
